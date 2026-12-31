@@ -256,6 +256,22 @@ function documentShell(active: string, title: string, description: string, canon
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
   <style>${STYLES}</style>
   ${headExtra}
+  ${["首页", "GEO 生态"].includes(active) ? `<meta name="referrer" content="no-referrer">
+  <script>
+    window.mantoAnalyticsFilter = function (_type, payload) {
+      try {
+        const p = new URL(payload.url, location.origin).pathname;
+        if (!['/', '/geo'].includes(p) || payload.name || payload.data) return false;
+        let source = '';
+        if (payload.referrer) {
+          const r = new URL(payload.referrer, location.origin);
+          if (r.origin !== location.origin && /^https?:$/.test(r.protocol)) source = r.origin;
+        }
+        return {...payload, url: p, referrer: source};
+      } catch { return false; }
+    };
+  </script>
+  <script defer src="https://umami.minapp.xin/script.js" data-website-id="90c07425-eb58-5a5c-9cae-b4a7ef7f762b" data-domains="manto.xin" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-errors="false" data-performance="false" data-before-send="mantoAnalyticsFilter"></script>` : ""}
 </head>
 <body>
 <main>
